@@ -1,0 +1,37 @@
+---
+import { ClientRouter } from "astro:transitions"
+import type { ImageMetadata } from "astro"
+
+import Footer from "@/components/footer.astro"
+import Header from "@/components/header.astro"
+import Metadata from "@/components/metadata.astro"
+import { siteConfig } from "@/site.config"
+
+import "@/styles/global.css"
+
+export interface Props {
+  author: string
+  description: string
+  title: string
+  ogImage?: ImageMetadata
+}
+
+const { author, description, ogImage, title } = Astro.props
+---
+
+<!doctype html>
+<html lang={siteConfig.lang}>
+  <head>
+    <Metadata author={author} title={title} description={description} ogImage={ogImage} />
+    <ClientRouter />
+  </head>
+  <body class="bg-gray-placebo">
+    <div class="container flex flex-col min-h-screen">
+      <div class="rounded-lg border border-gray-colossus shadow-lg bg-white my-6">
+        <Header />
+        <slot />
+        <Footer />
+      </div>
+    </div>
+  </body>
+</html>

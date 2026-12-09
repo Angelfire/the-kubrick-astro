@@ -1,78 +1,91 @@
-import type { CollectionEntry } from "astro:content";
+import { type CollectionEntry, getCollection } from "astro:content"
 
-type DateFormat = 'short' | 'long';
+export type Post = CollectionEntry<"blog">
 
-interface DateFormatOptions {
-  weekday?: 'long';
-  year: 'numeric';
-  month: 'long';
-  day: 'numeric';
-}
+type DateFormat = "short" | "long"
 
-export function sortPostsDate(posts: CollectionEntry<"blog">[] = []) {
-  return posts.sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-  )
-}
-
-export function getUniqueTags(posts: CollectionEntry<"blog">[] = []) {
-  const uniqueTags = new Set<string>()
-
-  for (const post of posts) {
-    post.data?.tags?.map((tag: string) => uniqueTags.add(tag))
-  }
-
-  return Array.from(uniqueTags)
-}
-
-export function getUniqueCategories(posts: CollectionEntry<"blog">[] = []): string[] {
-  const categories = new Set(posts.map((post) => post.data.category))
-
-  return Array.from(categories)
-}
-
-export function sluglify(text: string) {
-	return text.replace(/\s+/g, '-')
-}
-
-export function unsluglify(text: string) {
-	return text.replace(/-/g, ' ')
+const dateFormatters: Record<DateFormat, Intl.DateTimeFormat> = {
+  short: new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", day: "numeric" }),
+  long: new Intl.DateTimeFormat("en-US", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }),
 }
 
 /**
- * Formats a given date according to the specified format.
- * @param date - The date to format.
- * @param format - The format to use for formatting the date.
- * @returns The formatted date as a string.
+ * Returns every blog post, newest first.
+ */
+export async function getSortedPosts(): Promise<Post[]> {
+  const posts = await getCollection("blog")
+
+  return posts.toSorted((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+}
+
+/** Unique tags, sorted alphabetically. */
+export function getUniqueTags(posts: Post[]): string[] {
+  return [...new Set(posts.flatMap(post => post.data.tags ?? []))].sort()
+}
+
+/** Unique categories, sorted alphabetically. */
+export function getUniqueCategories(posts: Post[]): string[] {
+  return [...new Set(posts.map(post => post.data.category))].sort()
+}
+
+/**
+ * Turns a category name into its URL segment, e.g. "Category 1" -> "category-1".
+ */
+export function getCategorySlug(category: string): string {
+  return category.trim().toLowerCase().replace(/\s+/g, "-")
+}
+
+/**
+ * Builds a plain-text excerpt from a Markdown/MDX body, cut on a word boundary.
+ */
+export function getExcerpt(body = "", maxLength = 210): string {
+  const inlineCode: string[] = []
+
+  const text = body
+    .replace(/^\s*(import|export)\s.*$/gm, "") // MDX imports/exports
+    .replace(/```[\s\S]*?```/g, "") // fenced code blocks
+    .replace(/`([^`]+)`/g, (_, code: string) => `\uE000${inlineCode.push(code) - 1}\uE000`) // keep inline code
+    .replace(/<[^>]+>/g, "") // HTML/JSX tags
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "") // images
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1") // links -> link text
+    .replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+\.)\s+/gm, "") // headings, quotes, list markers
+    .replace(/[`*_~]/g, "") // inline formatting
+    .replace(/\s+/g, " ")
+    .replace(/\uE000(\d+)\uE000/g, (_, index: string) => inlineCode[Number(index)])
+    .trim()
+
+  if (text.length <= maxLength) return text
+
+  const cut = text.slice(0, maxLength)
+  const lastSpace = cut.lastIndexOf(" ")
+
+  return `${lastSpace > 0 ? cut.slice(0, lastSpace) : cut}...`
+}
+
+/**
+ * Formats a date as e.g. "July 8th 2022" (short) or "Friday, July 8th 2022" (long).
  */
 export function formatDate(date: Date, format: DateFormat): string {
-  const options: Record<DateFormat, DateFormatOptions> = {
-    short: { year: 'numeric', month: 'long', day: 'numeric' },
-    long: { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }
-  };
-
-  const formatter = new Intl.DateTimeFormat('en-US', options[format]);
-  const parts = formatter.formatToParts(date);
-
-  const formattedParts = parts.map(part => {
-    if (part.type === 'day') {
-      return part.value + getDaySuffix(Number.parseInt(part.value, 10));
-    }
-
-    return part.value;
-  });
-
-  return formattedParts.join('').replace(/,\s*$/, '');
+  return dateFormatters[format]
+    .formatToParts(date)
+    .map(part =>
+      part.type === "day" ? part.value + getDaySuffix(Number.parseInt(part.value, 10)) : part.value
+    )
+    .join("")
+    .replace(/,\s*$/, "")
 }
 
 /**
- * Returns the suffix for a given day.
- * @param day - The day for which to get the suffix.
- * @returns The suffix for the given day.
+ * Returns the English ordinal suffix for a day of the month.
  */
 export function getDaySuffix(day: number): string {
-  const suffixes: string[] = ['th', 'st', 'nd', 'rd'];
-  const v: number = day % 100;
+  const suffixes = ["th", "st", "nd", "rd"]
+  const v = day % 100
 
-  return (suffixes[(v - 20) % 10] || suffixes[v] || suffixes[0]);
+  return suffixes[(v - 20) % 10] || suffixes[v] || suffixes[0]
 }

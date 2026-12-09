@@ -1,47 +1,40 @@
 ---
-import { sortPostsDate } from "@/lib/utils"
-import { getCollection } from "astro:content"
-
-const posts = await getCollection("blog")
-const sortedPosts = sortPostsDate(posts)
+import type { Post } from "@/lib/utils"
 
 interface Props {
-  slug: string
+  /** Older post, shown on the left. */
+  next?: Post
+  /** Newer post, shown on the right. */
+  prev?: Post
 }
 
-const { slug } = Astro.props
-
-const cleanSlug = slug.replace("/", "")
-
-const currentIndex = sortedPosts.findIndex(post => cleanSlug === post.slug)
-
-const nextPost = currentIndex < sortedPosts.length - 1 ? sortedPosts[currentIndex + 1] : null
-const prevPost = currentIndex > 0 ? sortedPosts[currentIndex - 1] : null
+const { next, prev } = Astro.props
 ---
+
 <nav aria-label="page navigation" class="flex flex-row gap-x-4 w-full">
   {
-    nextPost && (
+    next && (
       <div class="grow text-left">
-        <span class="text-gray-lucky text-[0.75rem]">&laquo;</span>
+        <span class="text-gray-lucky text-[0.75rem]">&laquo;</span>{" "}
         <a
-          href={`/blog/${nextPost.slug}/`}
-          class="text-left grow text-blue-french hover:text-blue-maritime hover:underline font-lucida text-xs"
+          href={`/blog/${next.id}/`}
+          class="text-blue-french hover:text-blue-maritime hover:underline font-lucida text-xs"
         >
-          {nextPost.data.title}
+          {next.data.title}
         </a>
       </div>
     )
   }
   {
-    prevPost && (
+    prev && (
       <div class="grow text-right">
         <a
-          href={`/blog/${prevPost.slug}/`}
-          class=" text-blue-french hover:text-blue-maritime hover:underline font-lucida text-xs"
+          href={`/blog/${prev.id}/`}
+          class="text-blue-french hover:text-blue-maritime hover:underline font-lucida text-xs"
         >
-          {prevPost.data.title}
+          {prev.data.title}
         </a>
-        <span class="text-gray-lucky text-[0.75rem]">&raquo;</span>
+        {" "}<span class="text-gray-lucky text-[0.75rem]">&raquo;</span>
       </div>
     )
   }

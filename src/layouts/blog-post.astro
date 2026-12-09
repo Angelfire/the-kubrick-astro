@@ -1,51 +1,24 @@
 ---
+import BaseLayout, { type Props as BaseProps } from "@/layouts/base.astro"
 
-import Footer from "@/components/footer.astro"
-import Header from "@/components/header.astro"
-import Metadata from "@/components/metadata.astro"
-import PostPagination from "@/components/post-pagination.astro"
-
-import { ViewTransitions } from "astro:transitions"
-
-interface Props {
-  author: string
-  description: string
-  title: string
-  slug?: string
-  image?: string
+interface Props extends BaseProps {
+  /** Show the title as the article heading (blog posts). */
+  showTitle?: boolean
 }
 
-const { author, image, description, slug, title } = Astro.props
+const { showTitle = false, ...props } = Astro.props
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <Metadata
-      author={author}
-      title={title}
-      description={description}
-      slug={slug}
-      ogImage={image}
-    />
-    <ViewTransitions />
-  </head>
-  <body class="bg-gray-placebo">
-    <div class="container flex flex-col min-h-screen">
-      <div class="rounded-lg border border-gray-colossus shadow-lg bg-white my-6">
-        <Header />
-        {slug && (
-          <div class="w-2/3 container mt-5 mb-6">
-            <PostPagination slug={slug} />
-          </div>
-          )
-        }
-        <article class="w-2/3 container mb-8">
-          {slug && <h2 class="font-bold font-trebuchet text-xl text-gray-carbon">{title}</h2> }
-          <slot />
-        </article>
-        <Footer />
+<BaseLayout {...props}>
+  {
+    Astro.slots.has("pagination") && (
+      <div class="w-2/3 container mt-5 mb-6">
+        <slot name="pagination" />
       </div>
-    </div>
-  </body>
-</html>
+    )
+  }
+  <article class="w-2/3 container mb-8">
+    {showTitle && <h2 class="font-bold font-trebuchet text-xl text-gray-carbon">{props.title}</h2>}
+    <slot />
+  </article>
+</BaseLayout>

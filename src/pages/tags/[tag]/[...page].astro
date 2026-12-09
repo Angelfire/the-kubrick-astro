@@ -1,79 +1,40 @@
 ---
-import type { GetStaticPathsOptions, Page } from "astro"
-import { Image } from "astro:assets"
-import type { CollectionEntry } from "astro:content"
-import { getCollection } from "astro:content"
+import type { GetStaticPaths } from "astro"
 
-interface Props {
-  page: Page<CollectionEntry<"blog">>
-  tags: string[]
-  categories: string[]
-}
-
-import { formatDate, getUniqueCategories, getUniqueTags, sortPostsDate } from "@/lib/utils"
-import { siteConfig } from "@/site.config"
-
+import PostCard from "@/components/post-card.astro"
 import Sidebar from "@/components/sidebar.astro"
 import BlogLayout from "@/layouts/blog-layout.astro"
+import { getSortedPosts, getUniqueTags } from "@/lib/utils"
+import { siteConfig } from "@/site.config"
 
-export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
-  const posts = await getCollection("blog")
-  const tags = getUniqueTags(posts)
-  const sortedPosts = sortPostsDate(posts)
-  const categories = getUniqueCategories(posts)
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getSortedPosts()
 
-  return tags.flatMap(tag => {
-    const filterPosts = sortedPosts.filter(post => post.data.tags?.includes(tag))
+  return getUniqueTags(posts).flatMap(tag =>
+    paginate(
+      posts.filter(post => post.data.tags?.includes(tag)),
+      {
+        params: { tag },
+        pageSize: 20,
+      }
+    )
+  )
+}) satisfies GetStaticPaths
 
-    return paginate(filterPosts, {
-      props: { categories, tags },
-      params: { tag },
-      pageSize: 20,
-    })
-  })
-}
-
-const { page, tags, categories } = Astro.props
+const { page } = Astro.props
 const { tag } = Astro.params
 ---
 
 <BlogLayout
   author={siteConfig.author}
-  description=`Archive for the ${tag} Tag`
-  title=`${siteConfig.title} - Tag ${tag}`
+  description={`Archive for the ${tag} Tag`}
+  title={`${siteConfig.title} - Tag ${tag}`}
 >
-<section slot="posts">
-  <h2 class="font-trebuchet text-xl font-bold text-center">Archive for the '{tag}' Tag</h2>
-  {
-    page.data.map(({ slug, data: { category, heroImage, title, pubDate, tags } }) => (
-      <article class="mb-10">
-        <h2 class="font-bold font-trebuchet text-xl text-gray-carbon">
-          <a href={`/blog/${slug}/`}>{title}</a>
-        </h2>
-        <p class="font-arial text-xs text-gray-lucky">
-          <time datetime={pubDate.toISOString()}>{formatDate(pubDate, 'short')}</time>
-        </p>
-        {heroImage && <Image width={720} height={360} src={heroImage} alt="" />}
-        <div class="my-3">
-          <p class="flex justify-center font-lucida text-xs">
-            <span class="mr-1 text-gray-lucky">Tags:</span> {
-              tags?.map((tag, index) => (
-                <span >
-                  <a class="text-blue-french hover:text-blue-maritime hover:underline" href={`/tags/${tag}`}>{tag}</a>{index < tags.length - 1 && ', '}
-                </span>
-              ))
-            }
-          </p>
-          <p class="flex justify-center font-lucida text-xs">
-            <span class="mr-1 text-gray-lucky">Posted in</span><a class="text-blue-french hover:text-blue-maritime hover:underline" href={`/category/${category}`}>{category}</a>
-          </p>
-        </div>
-
-      </article>
-    ))
-  }
-</section>
+  <section slot="posts">
+    <h2 class="font-trebuchet text-xl font-bold text-center">Archive for the '{tag}' Tag</h2>
+    {page.data.map((post, index) => <PostCard post={post} priority={index === 0} />)}
+  </section>
   <div slot="aside">
-    <Sidebar tags={tags} categories={categories} searchString={tag}>
+    <Sidebar searchString={tag} />
   </div>
 </BlogLayout>

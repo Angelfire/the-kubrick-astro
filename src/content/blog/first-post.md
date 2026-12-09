@@ -2,7 +2,6 @@
 title: "First post"
 description: "Lorem ipsum dolor sit amet"
 pubDate: "Jul 08 2022"
-heroImage: ""
 tags: ["tag1", "tag2"]
 category: "Category 1"
 ---
