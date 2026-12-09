@@ -85,7 +85,7 @@ Add Markdown files to `src/content/page/`. They are published at `/page/<file-na
 
 ### Styles
 
-Colors and fonts are defined as Tailwind theme variables in `src/styles/global.css`.
+Colors and fonts are defined as Tailwind theme variables in `src/styles/global.css`. The same file holds the `prose-kubrick` styles used for post and page content; see the [Typography](https://the-kubrick-astro.vercel.app/blog/typography/) post for how every element looks.
 
 ### Social image
 
