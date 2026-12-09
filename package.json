@@ -1,7 +1,7 @@
 {
   "name": "the-kubrick-astro",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "private": true,
   "description": "The classic Kubrick theme from WordPress, rebuilt as a blog theme for Astro.",
   "keywords": [
