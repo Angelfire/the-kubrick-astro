@@ -34,10 +34,10 @@ const { page, uniqueTags, uniqueCategories } = Astro.props
 >
   <section slot="posts">
     {
-      page.data.map(({ slug, body, data: { category, heroImage, title, pubDate, tags } }) => (
+      page.data.map(({ id, body, data: { category, heroImage, title, pubDate, tags } }) => (
         <article class="mb-10">
           <h2 class="font-bold font-trebuchet text-xl text-gray-carbon">
-            <a class="hover:text-blue-french" href={`/blog/${slug}/`}>{title}</a>
+            <a class="hover:text-blue-french" href={`/blog/${id}/`}>{title}</a>
           </h2>
           <p class="font-arial text-xs text-gray-lucky">
             <time datetime={pubDate.toISOString()}>{formatDate(pubDate, 'short')}</time>
@@ -66,6 +66,6 @@ const { page, uniqueTags, uniqueCategories } = Astro.props
     <BlogPagination page={page} />
   </section>
   <div slot="aside">
-    <Sidebar tags={uniqueTags} categories={uniqueCategories}>
+    <Sidebar tags={uniqueTags} categories={uniqueCategories} />
   </div>
 </BlogLayout>

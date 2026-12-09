@@ -10,22 +10,23 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/check": "^0.7.0",
-    "@astrojs/mdx": "^3.1.2",
-    "@astrojs/rss": "^4.0.7",
-    "@astrojs/sitemap": "^3.1.6",
-    "@astrojs/tailwind": "^5.1.0",
-    "astro": "^4.11.1",
-    "markdown-it": "^14.1.0",
-    "sanitize-html": "^2.13.0",
-    "tailwindcss": "^3.4.4",
-    "typescript": "^5.5.2"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "markdown-it": "^15.0.3",
+    "sanitize-html": "^2.18.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3"
   },
   "devDependencies": {
-    "@biomejs/biome": "1.8.3",
-    "@tailwindcss/typography": "^0.5.13",
-    "@types/markdown-it": "^14.1.1",
-    "@types/node": "^20.14.9",
-    "@types/sanitize-html": "^2.11.0"
-  }
+    "@biomejs/biome": "2.6.10",
+    "@tailwindcss/typography": "^0.5.20",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.11",
+    "@types/sanitize-html": "^2.16.2"
+  },
+  "packageManager": "pnpm@12.28.0"
 }

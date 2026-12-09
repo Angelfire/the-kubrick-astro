@@ -22,7 +22,7 @@ const { searchString, tags, categories } = Astro.props
           <ul class="flex flex-col ml-3 mt-1 leading-3">
               {pages.map((page) => (
                   <li>
-                      <span class="text-gray-lucky text-[0.75rem] mr-1">&raquo;</span><a class="text-blue-french hover:text-blue-maritime hover:underline text-xs font-lucida" href={`/page/${page.slug}/`}>{page.data.title}</a>
+                      <span class="text-gray-lucky text-[0.75rem] mr-1">&raquo;</span><a class="text-blue-french hover:text-blue-maritime hover:underline text-xs font-lucida" href={`/page/${page.id}/`}>{page.data.title}</a>
                   </li>
               ))}
           </ul>

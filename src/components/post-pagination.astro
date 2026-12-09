@@ -13,7 +13,7 @@ const { slug } = Astro.props
 
 const cleanSlug = slug.replace("/", "")
 
-const currentIndex = sortedPosts.findIndex(post => cleanSlug === post.slug)
+const currentIndex = sortedPosts.findIndex(post => cleanSlug === post.id)
 
 const nextPost = currentIndex < sortedPosts.length - 1 ? sortedPosts[currentIndex + 1] : null
 const prevPost = currentIndex > 0 ? sortedPosts[currentIndex - 1] : null
@@ -22,9 +22,9 @@ const prevPost = currentIndex > 0 ? sortedPosts[currentIndex - 1] : null
   {
     nextPost && (
       <div class="grow text-left">
-        <span class="text-gray-lucky text-[0.75rem]">&laquo;</span>
+        <span class="text-gray-lucky text-[0.75rem]">&laquo;</span>{" "}
         <a
-          href={`/blog/${nextPost.slug}/`}
+          href={`/blog/${nextPost.id}/`}
           class="text-left grow text-blue-french hover:text-blue-maritime hover:underline font-lucida text-xs"
         >
           {nextPost.data.title}
@@ -36,12 +36,12 @@ const prevPost = currentIndex > 0 ? sortedPosts[currentIndex - 1] : null
     prevPost && (
       <div class="grow text-right">
         <a
-          href={`/blog/${prevPost.slug}/`}
+          href={`/blog/${prevPost.id}/`}
           class=" text-blue-french hover:text-blue-maritime hover:underline font-lucida text-xs"
         >
           {prevPost.data.title}
         </a>
-        <span class="text-gray-lucky text-[0.75rem]">&raquo;</span>
+        {" "}<span class="text-gray-lucky text-[0.75rem]">&raquo;</span>
       </div>
     )
   }

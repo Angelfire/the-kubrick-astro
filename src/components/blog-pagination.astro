@@ -20,7 +20,7 @@ const nextPage = currentPage + 1
   {
     !isFirst && (
       <div class="grow text-left">
-        <span class="text-gray-lucky text-[0.75rem]">&laquo;</span>
+        <span class="text-gray-lucky text-[0.75rem]">&laquo;</span>{" "}
         <a
           href={`/${prevPage}`}
           class="text-left grow text-blue-french hover:text-blue-maritime hover:underline font-lucida text-xs"
@@ -39,7 +39,7 @@ const nextPage = currentPage + 1
         >
           Next Page
         </a>
-        <span class="text-gray-lucky text-[0.75rem]">&raquo;</span>
+        {" "}<span class="text-gray-lucky text-[0.75rem]">&raquo;</span>
       </div>
     )
   }

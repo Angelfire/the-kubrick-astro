@@ -1,3 +1,4 @@
+import typography from "@tailwindcss/typography"
 import type { Config } from "tailwindcss"
 
 const config: Config = {
@@ -34,7 +35,7 @@ const config: Config = {
     extend: {},
   },
   plugins: [
-    require("@tailwindcss/typography")
+    typography
   ],
 }
 

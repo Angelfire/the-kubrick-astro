@@ -2,7 +2,7 @@
 import { Image } from "astro:assets"
 
 import BlogPost from "@/layouts/blog-post.astro"
-import { getCollection } from "astro:content"
+import { getCollection, render } from "astro:content"
 
 import Code from "@/components/mdx/code.astro"
 
@@ -14,7 +14,7 @@ export async function getStaticPaths() {
   const tags = getUniqueTags(posts)
 
   return posts.map(post => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: { post, tags },
   }))
 }
@@ -23,14 +23,14 @@ const { post, tags } = Astro.props
 
 const { category, description, pubDate, heroImage, title } = post.data
 const longDate = formatDate(pubDate, "long")
-const { Content } = await post.render()
+const { Content } = await render(post)
 ---
 
 <BlogPost
   author={siteConfig.author}
   description={description}
   title={title}
-  slug={post.slug}
+  slug={post.id}
   image={post.data?.heroImage}
 >
   {heroImage && <Image width={720} height={360} src={heroImage} alt="" class="mb-4" />}

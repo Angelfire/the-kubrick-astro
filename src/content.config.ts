@@ -1,9 +1,11 @@
-import { defineCollection, z } from 'astro:content'
+import { defineCollection } from "astro:content"
+import { glob } from "astro/loaders"
+import { z } from "astro/zod"
 
-import { CATEGORIES } from '@/site.config'
+import { CATEGORIES } from "@/site.config"
 
 const blogCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/blog" }),
   // Type-check frontmatter using a schema
   schema: z.object({
     title: z.string(),
@@ -18,7 +20,7 @@ const blogCollection = defineCollection({
 })
 
 const pageCollection = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/page" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -26,6 +28,6 @@ const pageCollection = defineCollection({
 })
 
 export const collections = {
-  'blog': blogCollection,
-  'page': pageCollection
+  blog: blogCollection,
+  page: pageCollection,
 }

@@ -22,8 +22,8 @@ export const GET: APIRoute = async (context: APIContext) => {
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.pubDate,
-      content: sanitizeHtml(parser.render(post.body)),
-      link: `/${post.slug}`,
+      content: sanitizeHtml(parser.render(post.body ?? "")),
+      link: `/blog/${post.id}/`,
     })),
   })
 }

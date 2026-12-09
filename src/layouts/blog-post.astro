@@ -5,7 +5,9 @@ import Header from "@/components/header.astro"
 import Metadata from "@/components/metadata.astro"
 import PostPagination from "@/components/post-pagination.astro"
 
-import { ViewTransitions } from "astro:transitions"
+import { ClientRouter } from "astro:transitions"
+
+import "@/styles/global.css"
 
 interface Props {
   author: string
@@ -28,7 +30,7 @@ const { author, image, description, slug, title } = Astro.props
       slug={slug}
       ogImage={image}
     />
-    <ViewTransitions />
+    <ClientRouter />
   </head>
   <body class="bg-gray-placebo">
     <div class="container flex flex-col min-h-screen">

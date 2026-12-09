@@ -56,10 +56,10 @@ const { category } = Astro.params
 <section slot="posts">
     <h2 class="font-trebuchet text-xl font-bold text-center">Archive for the '{category}' Category</h2>
     {
-      page.data.map(({ slug, data: { category, heroImage, title, pubDate, tags } }) => (
+      page.data.map(({ id, data: { category, heroImage, title, pubDate, tags } }) => (
         <article class="mb-10">
           <h2 class="font-bold font-trebuchet text-xl text-gray-carbon">
-            <a href={`/blog/${slug}/`}>{title}</a>
+            <a href={`/blog/${id}/`}>{title}</a>
           </h2>
           <p class="font-arial text-xs text-gray-lucky">
             <time datetime={pubDate.toISOString()}>{formatDate(pubDate, 'short')}</time>
@@ -84,6 +84,6 @@ const { category } = Astro.params
     }
   </section>
   <div slot="aside">
-    <Sidebar tags={tags} categories={categories} searchString={category}>
+    <Sidebar tags={tags} categories={categories} searchString={category} />
   </div>
 </BlogLayout>
