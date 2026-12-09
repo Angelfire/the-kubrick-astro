@@ -1,7 +1,32 @@
 {
-  "name": "astro-kubrick",
+  "name": "the-kubrick-astro",
   "type": "module",
   "version": "0.0.1",
+  "private": true,
+  "description": "The classic Kubrick theme from WordPress, rebuilt as a blog theme for Astro.",
+  "keywords": [
+    "astro",
+    "astro-theme",
+    "astro-template",
+    "blog",
+    "kubrick",
+    "wordpress",
+    "tailwindcss",
+    "mdx"
+  ],
+  "homepage": "https://the-kubrick-astro.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Angelfire/the-kubrick-astro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Angelfire/the-kubrick-astro/issues"
+  },
+  "license": "MIT",
+  "author": "Andrés Bedoya",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

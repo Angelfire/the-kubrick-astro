@@ -1,4 +1,11 @@
+# Dependencies allowed to run install scripts.
+# `allowBuilds` is read by pnpm 11+, `onlyBuiltDependencies` by pnpm 10.
 allowBuilds:
   "@biomejs/biome": true
   esbuild: true
   sharp: true
+
+onlyBuiltDependencies:
+  - "@biomejs/biome"
+  - esbuild
+  - sharp

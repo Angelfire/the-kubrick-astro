@@ -4,9 +4,11 @@ import tailwindcss from "@tailwindcss/vite"
 
 import { defineConfig } from "astro/config"
 
+import { siteConfig } from "./src/site.config"
+
 // https://astro.build/config
 export default defineConfig({
-  site: "https://the-kubrick-astro.vercel.app/",
+  site: siteConfig.url,
   integrations: [sitemap(), mdx()],
   markdown: {
     shikiConfig: {

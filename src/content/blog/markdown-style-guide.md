@@ -36,12 +36,12 @@ Itatur? Quiatae cullecum rem ent aut odis in re eossequodi nonsequ idebis ne sap
 ### Syntax
 
 ```markdown
-[Alt text](https://srhart.co/)
+[Alt text](https://astro.build/)
 ```
 
 ### Output
 
-[Alt text](https://srhart.co/)
+[Alt text](https://astro.build/)
 
 ## Images
 
