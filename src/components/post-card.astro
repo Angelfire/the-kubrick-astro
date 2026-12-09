@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets"
+
+import { formatDate, getCategorySlug, getExcerpt, type Post } from "@/lib/utils"
+
+interface Props {
+  post: Post
+  showExcerpt?: boolean
+  /** Load the hero image eagerly; use for the first card above the fold. */
+  priority?: boolean
+}
+
+const { post, showExcerpt = false, priority = false } = Astro.props
+const { category, heroImage, title, pubDate, tags = [] } = post.data
+---
+
+<article class="mb-10">
+  <h2 class="font-bold font-trebuchet text-xl text-gray-carbon">
+    <a class="hover:text-blue-french" href={`/blog/${post.id}/`}>{title}</a>
+  </h2>
+  <p class="font-arial text-xs text-gray-lucky">
+    <time datetime={pubDate.toISOString()}>{formatDate(pubDate, "short")}</time>
+  </p>
+  {
+    heroImage && (
+      <Image
+        src={heroImage}
+        widths={[480, 960]}
+        sizes="(min-width: 760px) 480px, 100vw"
+        alt=""
+        priority={priority}
+      />
+    )
+  }
+  {showExcerpt && <p class="text-xs font-lucida my-3">{getExcerpt(post.body)}</p>}
+  <div class="my-3">
+    {
+      tags.length > 0 && (
+        <p class="flex justify-center font-lucida text-xs gap-x-1">
+          <span class="text-gray-lucky">Tags:</span>
+          {tags.map((tag, index) => (
+            <span>
+              <a class="text-blue-french hover:text-blue-maritime hover:underline" href={`/tags/${tag}/`}>{tag}</a>
+              {index < tags.length - 1 && ", "}
+            </span>
+          ))}
+        </p>
+      )
+    }
+    <p class="flex justify-center font-lucida text-xs">
+      <span class="mr-1 text-gray-lucky">Posted in</span><a class="text-blue-french hover:text-blue-maritime hover:underline" href={`/category/${getCategorySlug(category)}/`}>{category}</a>
+    </p>
+  </div>
+</article>

@@ -1,45 +1,33 @@
 ---
 import { getCollection, render } from "astro:content"
+import type { GetStaticPaths } from "astro"
 
 import Sidebar from "@/components/sidebar.astro"
 import BlogLayout from "@/layouts/blog-layout.astro"
-
-import { getUniqueCategories, getUniqueTags } from "@/lib/utils"
 import { siteConfig } from "@/site.config"
 
-export async function getStaticPaths() {
+export const getStaticPaths = (async () => {
   const pages = await getCollection("page")
-  const posts = await getCollection("blog")
-  const categories = getUniqueCategories(posts)
-  const tags = getUniqueTags(posts)
 
-  return pages.flatMap(page => ({
+  return pages.map(page => ({
     params: { slug: page.id },
-    props: { page, categories, tags },
+    props: { page },
   }))
-}
+}) satisfies GetStaticPaths
 
-const { page, categories, tags } = Astro.props
-
+const { page } = Astro.props
 const { title, description } = page.data
-
 const { Content } = await render(page)
 ---
 
-<BlogLayout
-  author={siteConfig.author}
-  description={description}
-  title={title}
->
+<BlogLayout author={siteConfig.author} description={description} title={title}>
   <section slot="posts">
-    <h2 class="font-bold font-trebuchet text-xl text-gray-carbon">
-      {title}
-    </h2>
+    <h2 class="font-bold font-trebuchet text-xl text-gray-carbon">{title}</h2>
     <div class="prose prose-p:font-lucida prose-p:text-xs prose-a:text-blue-french prose-a:no-underline prose-a:hover:text-blue-maritime prose-a:hover:underline prose-ul:ml-3 prose-ul:mt-1 prose-ul:leading-3 prose-ul:text-xs prose-ul:font-lucida prose-h2:font-trebuchet prose-h2:text-xl prose-h2:mt-5 prose-h2:mb-0 prose-h2:text-gray-carbon">
       <Content />
     </div>
   </section>
   <div slot="aside">
-    <Sidebar tags={tags} categories={categories} />
+    <Sidebar />
   </div>
 </BlogLayout>

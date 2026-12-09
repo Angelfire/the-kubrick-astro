@@ -1,6 +1,6 @@
 ---
-import type { Page } from "astro"
 import type { CollectionEntry } from "astro:content"
+import type { Page } from "astro"
 
 interface Props {
   page: Page<CollectionEntry<"blog">>
@@ -22,8 +22,8 @@ const nextPage = currentPage + 1
       <div class="grow text-left">
         <span class="text-gray-lucky text-[0.75rem]">&laquo;</span>{" "}
         <a
-          href={`/${prevPage}`}
-          class="text-left grow text-blue-french hover:text-blue-maritime hover:underline font-lucida text-xs"
+          href={`/${prevPage}${prevPage ? "/" : ""}`}
+          class="text-blue-french hover:text-blue-maritime hover:underline font-lucida text-xs"
         >
           Previous Page
         </a>
@@ -34,8 +34,8 @@ const nextPage = currentPage + 1
     !isLast && (
       <div class="grow text-right">
         <a
-          href={`/${nextPage}`}
-          class=" text-blue-french hover:text-blue-maritime hover:underline font-lucida text-xs"
+          href={`/${nextPage}/`}
+          class="text-blue-french hover:text-blue-maritime hover:underline font-lucida text-xs"
         >
           Next Page
         </a>

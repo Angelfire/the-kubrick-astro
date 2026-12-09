@@ -2,7 +2,7 @@
 title: "Second post"
 description: "Lorem ipsum dolor sit amet"
 pubDate: "Jul 15 2022"
-heroImage: "/blog-placeholder-4.jpg"
+heroImage: "../../assets/blog/blog-placeholder-4.jpg"
 tags: ["tag2", "tag3"]
 category: "Category 3"
 ---

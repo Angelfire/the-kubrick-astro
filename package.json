@@ -7,10 +7,11 @@
     "start": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "lint": "biome check .",
+    "format": "biome check --write ."
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.12",
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.7",
@@ -18,15 +19,16 @@
     "astro": "^7.4.14",
     "markdown-it": "^15.0.3",
     "sanitize-html": "^2.18.2",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "2.6.10",
     "@tailwindcss/typography": "^0.5.20",
     "@types/markdown-it": "^14.2.0",
     "@types/node": "^26.6.11",
-    "@types/sanitize-html": "^2.16.2"
+    "@types/sanitize-html": "^2.16.2",
+    "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@12.28.0"
 }

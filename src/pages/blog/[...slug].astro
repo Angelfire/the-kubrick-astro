@@ -1,28 +1,26 @@
 ---
 import { Image } from "astro:assets"
-
-import BlogPost from "@/layouts/blog-post.astro"
-import { getCollection, render } from "astro:content"
+import { render } from "astro:content"
+import type { GetStaticPaths } from "astro"
 
 import Code from "@/components/mdx/code.astro"
-
-import { formatDate, getUniqueTags } from "@/lib/utils"
+import PostPagination from "@/components/post-pagination.astro"
+import BlogPost from "@/layouts/blog-post.astro"
+import { formatDate, getCategorySlug, getSortedPosts } from "@/lib/utils"
 import { siteConfig } from "@/site.config"
 
-export async function getStaticPaths() {
-  const posts = await getCollection("blog")
-  const tags = getUniqueTags(posts)
+export const getStaticPaths = (async () => {
+  const posts = await getSortedPosts()
 
-  return posts.map(post => ({
+  return posts.map((post, index) => ({
     params: { slug: post.id },
-    props: { post, tags },
+    props: { post, next: posts[index + 1], prev: posts[index - 1] },
   }))
-}
+}) satisfies GetStaticPaths
 
-const { post, tags } = Astro.props
+const { post, next, prev } = Astro.props
 
-const { category, description, pubDate, heroImage, title } = post.data
-const longDate = formatDate(pubDate, "long")
+const { category, description, pubDate, heroImage, title, tags = [] } = post.data
 const { Content } = await render(post)
 ---
 
@@ -30,26 +28,41 @@ const { Content } = await render(post)
   author={siteConfig.author}
   description={description}
   title={title}
-  slug={post.id}
-  image={post.data?.heroImage}
+  ogImage={heroImage}
+  showTitle
 >
-  {heroImage && <Image width={720} height={360} src={heroImage} alt="" class="mb-4" />}
+  <PostPagination slot="pagination" next={next} prev={prev} />
+  {
+    heroImage && (
+      <Image
+        src={heroImage}
+        widths={[507, 1014]}
+        sizes="(min-width: 760px) 507px, 100vw"
+        alt=""
+        class="mb-4"
+        priority
+      />
+    )
+  }
   <div class="prose prose-p:font-lucida prose-p:text-xs prose-a:text-blue-french prose-a:no-underline prose-a:hover:text-blue-maritime prose-a:hover:underline prose-ul:ml-3 prose-ul:mt-1 prose-ul:leading-3 prose-ul:text-xs prose-ul:font-lucida">
     <Content components={{ pre: Code }} />
   </div>
   <div class="my-6 space-y-5">
-    <p class="font-lucida text-xs">
-      <span class="mr-1 text-gray-lucky">Tags:</span> {
-        tags?.map((tag, index) => (
-          <span >
-            <a class="text-blue-french hover:text-blue-maritime hover:underline" href={`/tags/${tag}`}>{tag}</a>{index < tags.length - 1 && ', '}
-          </span>
-        ))
-      }
-    </p>
+    {
+      tags.length > 0 && (
+        <p class="font-lucida text-xs">
+          <span class="mr-1 text-gray-lucky">Tags:</span>
+          {tags.map((tag, index) => (
+            <span>
+              <a class="text-blue-french hover:text-blue-maritime hover:underline" href={`/tags/${tag}/`}>{tag}</a>
+              {index < tags.length - 1 && ", "}
+            </span>
+          ))}
+        </p>
+      )
+    }
     <p class="text-xs text-gray-lucky font-lucida p-2 bg-gray-doctor border-y border-gray-steam">
-      This entry was posted on <time datetime={pubDate.toISOString()}>{longDate}</time> and is filed under {category}. You can follow any responses to this entry through the <a class="text-blue-french hover:text-blue-maritime hover:underline" href="/rss.xml">RSS 2.0</a> feed.
+      This entry was posted on <time datetime={pubDate.toISOString()}>{formatDate(pubDate, "long")}</time> and is filed under <a class="text-blue-french hover:text-blue-maritime hover:underline" href={`/category/${getCategorySlug(category)}/`}>{category}</a>. You can follow any responses to this entry through the <a class="text-blue-french hover:text-blue-maritime hover:underline" href="/rss.xml">RSS 2.0</a> feed.
     </p>
   </div>
-
 </BlogPost>

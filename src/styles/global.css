@@ -1,2 +1,36 @@
 @import "tailwindcss";
-@config "../../tailwind.config.ts";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-md: 760px;
+  --breakpoint-lg: 760px;
+  --breakpoint-xl: 760px;
+  --breakpoint-2xl: 760px;
+
+  --color-*: initial;
+  --color-blue-french: #06c;
+  --color-blue-malibu: #5ea5e3;
+  --color-blue-maritime: #147;
+  --color-blue-warmspring: #3974ae;
+  --color-gray-carbon: #333;
+  --color-gray-colossus: #979797;
+  --color-gray-doctor: #f8f8f8;
+  --color-gray-lucky: #777;
+  --color-gray-placebo: #e3e3e3;
+  --color-gray-platinum: #dfdfdf;
+  --color-gray-steam: #ddd;
+  --color-green-600: #16a34a;
+  --color-white: #fff;
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial,
+    sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-trebuchet: "Trebuchet MS", "Lucida Grande", Verdana, Arial, sans-serif;
+  --font-lucida: "Lucida Grande", Verdana, Arial, sans-serif;
+  --font-arial: Arial, Helvetica, sans-serif;
+}
+
+@utility container {
+  margin-inline: auto;
+}

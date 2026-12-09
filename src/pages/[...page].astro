@@ -1,71 +1,28 @@
 ---
-import type { GetStaticPathsOptions } from "astro"
-import { Image } from "astro:assets"
-import { getCollection } from "astro:content"
+import type { GetStaticPaths } from "astro"
 
 import BlogPagination from "@/components/blog-pagination.astro"
-import PostExcerpt from "@/components/post-excerpt.astro"
+import PostCard from "@/components/post-card.astro"
 import Sidebar from "@/components/sidebar.astro"
 import BlogLayout from "@/layouts/blog-layout.astro"
-
-import { formatDate, getUniqueCategories, getUniqueTags, sortPostsDate } from "@/lib/utils"
+import { getSortedPosts } from "@/lib/utils"
 import { siteConfig } from "@/site.config"
 
-export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
-  const posts = await getCollection("blog")
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getSortedPosts()
 
-  const sortedPosts = sortPostsDate(posts)
-  const uniqueTags = getUniqueTags(posts)
-  const uniqueCategories = getUniqueCategories(posts)
+  return paginate(posts, { pageSize: siteConfig.paginationSize })
+}) satisfies GetStaticPaths
 
-  return paginate(sortedPosts, {
-    props: { uniqueTags, uniqueCategories },
-    pageSize: siteConfig.paginationSize,
-  })
-}
-
-const { page, uniqueTags, uniqueCategories } = Astro.props
+const { page } = Astro.props
 ---
 
-<BlogLayout
-  author={siteConfig.author}
-  description={siteConfig.description}
-  title={siteConfig.title}
->
+<BlogLayout author={siteConfig.author} description={siteConfig.description} title={siteConfig.title}>
   <section slot="posts">
-    {
-      page.data.map(({ id, body, data: { category, heroImage, title, pubDate, tags } }) => (
-        <article class="mb-10">
-          <h2 class="font-bold font-trebuchet text-xl text-gray-carbon">
-            <a class="hover:text-blue-french" href={`/blog/${id}/`}>{title}</a>
-          </h2>
-          <p class="font-arial text-xs text-gray-lucky">
-            <time datetime={pubDate.toISOString()}>{formatDate(pubDate, 'short')}</time>
-          </p>
-          {heroImage && <Image width={720} height={360} src={heroImage} alt="" />}
-          <p class="text-xs font-lucida my-3">
-            <PostExcerpt text={body} maxLength={210} />
-          </p>
-          <div class="my-3">
-            <p class="flex justify-center font-lucida text-xs gap-x-1">
-              <span class="text-gray-lucky">Tags:</span> {
-                tags?.map((tag, index) => (
-                  <span>
-                    <a class="text-blue-french hover:text-blue-maritime hover:underline" href={`/tags/${tag}`}>{tag}</a>{index < tags.length - 1 && ', '}
-                  </span>
-                ))
-              }
-            </p>
-            <p class="flex justify-center font-lucida text-xs">
-              <span class="mr-1 text-gray-lucky">Posted in</span><a class="text-blue-french hover:text-blue-maritime hover:underline" href={`/category/${category}`}>{category}</a>
-            </p>
-          </div>
-        </article>
-      ))
-    }
+    {page.data.map((post, index) => <PostCard post={post} showExcerpt priority={index === 0} />)}
     <BlogPagination page={page} />
   </section>
   <div slot="aside">
-    <Sidebar tags={uniqueTags} categories={uniqueCategories} />
+    <Sidebar />
   </div>
 </BlogLayout>
