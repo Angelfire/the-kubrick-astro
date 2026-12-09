@@ -34,3 +34,145 @@
 @utility container {
   margin-inline: auto;
 }
+
+/*
+ * Kubrick look for Markdown/MDX content. Use together with `prose`:
+ * <div class="prose prose-kubrick">…</div>
+ */
+.prose-kubrick {
+  max-width: none;
+  font-family: var(--font-lucida);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--color-gray-carbon);
+
+  & :is(h1, h2, h3, h4, h5, h6) {
+    margin-top: 1.75em;
+    margin-bottom: 0.5em;
+    font-family: var(--font-trebuchet);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-gray-carbon);
+  }
+
+  & h1 {
+    font-size: 1.5rem;
+  }
+
+  & h2 {
+    font-size: 1.25rem;
+  }
+
+  & h3 {
+    font-size: 1.05rem;
+  }
+
+  & h4 {
+    font-size: 0.9rem;
+  }
+
+  & h5 {
+    font-size: 0.8rem;
+  }
+
+  & h6 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-gray-lucky);
+  }
+
+  & a {
+    font-weight: inherit;
+    color: var(--color-blue-french);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-blue-maritime);
+      text-decoration: underline;
+    }
+  }
+
+  & strong {
+    color: inherit;
+  }
+
+  & code:not(pre code) {
+    padding: 0.1em 0.35em;
+    font-size: 0.9em;
+    font-weight: 400;
+    background-color: var(--color-gray-doctor);
+    border: 1px solid var(--color-gray-steam);
+    border-radius: 0.25rem;
+
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
+
+  & pre {
+    font-size: 0.75rem;
+  }
+
+  & blockquote {
+    margin-left: 0.5rem;
+    padding-left: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    color: var(--color-gray-lucky);
+    border-left: 5px solid var(--color-gray-steam);
+
+    & p::before,
+    & p::after {
+      content: none;
+    }
+  }
+
+  & :is(ul, ol) {
+    padding-left: 1.5em;
+  }
+
+  & li::marker {
+    color: var(--color-gray-lucky);
+  }
+
+  & .contains-task-list {
+    padding-left: 0.25em;
+    list-style: none;
+  }
+
+  & hr {
+    margin-block: 2em;
+    border-color: var(--color-gray-steam);
+  }
+
+  & table {
+    font-size: inherit;
+  }
+
+  & :is(thead, tr) {
+    border-color: var(--color-gray-steam);
+  }
+
+  & th {
+    color: var(--color-gray-carbon);
+  }
+
+  & summary {
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  & .footnotes {
+    margin-top: 2.5em;
+    padding-top: 0.5em;
+    color: var(--color-gray-lucky);
+    border-top: 1px solid var(--color-gray-steam);
+
+    & h2 {
+      margin-top: 0.5em;
+      font-size: 0.9rem;
+    }
+  }
+}
